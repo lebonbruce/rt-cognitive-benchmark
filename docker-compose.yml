@@ -1,0 +1,23 @@
+services:
+  hp-jepa:
+    image: qasr-dev:latest   # 复用已构建的镜像
+    container_name: hp-jepa-experiment
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - .:/app
+      - ${USERPROFILE}/.cache/huggingface:/root/.cache/huggingface
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - PYTHONUNBUFFERED=1
+      - HF_HOME=/root/.cache/huggingface
+      - TOKENIZERS_PARALLELISM=false
+    working_dir: /app
+    command: ["bash"]
+    stdin_open: true
+    tty: true
